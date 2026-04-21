@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", system-ui, sans-serif;
+
+  --color-primary-gradient: linear-gradient(to right, var(--color-indigo-600), var(--color-violet-600));
+  
+  --radius-xl: 0.75rem;
+  
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-inter);
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+
+  h1 {
+    @apply text-3xl font-bold tracking-tight text-gray-900;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold tracking-tight text-gray-900;
+  }
+
+  h3 {
+    @apply text-xl font-medium tracking-tight text-gray-900;
+  }
+
+  p {
+    @apply text-base text-gray-600 leading-relaxed;
+  }
+}
+
+@layer components {
+  .btn-gradient {
+    @apply bg-indigo-600 bg-gradient-to-r from-indigo-600 to-violet-600 text-white hover:opacity-90 transition-opacity;
+  }
+
+  .auth-bg {
+    @apply min-h-screen bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-50/50 via-slate-50 to-violet-50/50;
+  }
+}
+
+/* Strict Spacing Utilities (Optional, but enforcing via component design) */
